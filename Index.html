@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifa Smart TV - ¡Tú puedes ser un Ganador!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .slogan {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffcc00;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .tv-container {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .tv-frame {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: #111;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .tv-screen {
+            width: 95%;
+            height: 85%;
+            background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .tv-stand {
+            width: 100px;
+            height: 20px;
+            background: #333;
+            border-radius: 5px 5px 0 0;
+            position: absolute;
+            bottom: -20px;
+        }
+        
+        .tv-screen h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+        
+        .tv-screen p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .registration-form {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffcc00;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ffcc00;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #ffd633;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .counter {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        
+        .counter span {
+            font-weight: 700;
+            color: #ffcc00;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            margin: 50px 0;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+        
+        .feature h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .whatsapp-info {
+            background: rgba(37, 211, 102, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .tv-container, .registration-form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">RIFA DEL SMART TV</div>
+            <div class="slogan">¡Tú puedes ser un Ganador!</div>
+        </header>
+        
+        <div class="main-content">
+            <div class="tv-container">
+                <div class="tv-frame">
+                    <div class="tv-screen">
+                        <h2>SMART TV 55" ULTRA HD</h2>
+                        <p>Resolución 4K • HDR • Smart TV</p>
+                        <p>Android TV • Conexión Wi-Fi</p>
+                        <p>¡Participa y gana este increíble premio!</p>
+                    </div>
+                    <div class="tv-stand"></div>
+                </div>
+            </div>
+            
+            <div class="registration-form">
+                <h2 class="form-title">Regístrate para participar</h2>
+                <form id="raffleForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo:</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono:</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="submit" class="btn">Obtener mi número de rifa</button>
+                </form>
+                
+                <div class="counter">
+                    Números asignados: <span id="assignedNumbers">0</span> / 500,000
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i>🎁</i>
+                <h3>Gran Premio</h3>
+                <p>Smart TV 55" Ultra HD con todas las funciones premium</p>
+            </div>
+            <div class="feature">
+                <i>🔢</i>
+                <h3>500,000 Números</h3>
+                <p>Amplias oportunidades de ganar con medio millón de números disponibles</p>
+            </div>
+            <div class="feature">
+                <i>⚡</i>
+                <h3>Rápido y Fácil</h3>
+                <p>Registro instantáneo con código único automático</p>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="whatsapp-info">
+                <p>Los códigos de registro se envían automáticamente al WhatsApp: <strong>+53 53086152</strong></p>
+            </div>
+            <p>© 2023 Rifa Smart TV - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('raffleForm');
+            const assignedNumbersElement = document.getElementById('assignedNumbers');
+            
+            // Simular números ya asignados (en una aplicación real, esto vendría de una base de datos)
+            let assignedNumbers = Math.floor(Math.random() * 100000) + 10000;
+            assignedNumbersElement.textContent = assignedNumbers.toLocaleString();
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Obtener datos del formulario
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                
+                // Generar código único
+                const raffleCode = generateRaffleCode();
+                
+                // Incrementar contador
+                assignedNumbers++;
+                assignedNumbersElement.textContent = assignedNumbers.toLocaleString();
+                
+                // Crear mensaje para WhatsApp
+                const message = `Nuevo registro de rifa:%0A%0ANombre: ${name}%0ATeléfono: ${phone}%0AEmail: ${email}%0ACódigo de rifa: ${raffleCode}%0A%0ANúmero de registro: ${assignedNumbers}`;
+                
+                // Redirigir a WhatsApp (en una aplicación real, esto se haría desde el servidor)
+                const whatsappUrl = `https://wa.me/5353086152?text=${message}`;
+                
+                // Mostrar confirmación
+                alert(`¡Felicidades ${name}! Tu número de rifa es: ${raffleCode}\n\nEste código ha sido enviado al organizador.`);
+                
+                // En una aplicación real, aquí enviaríamos los datos al servidor
+                console.log("Datos del participante:", {name, phone, email, raffleCode});
+                
+                // Limpiar formulario
+                form.reset();
+                
+                // En una aplicación real, redirigiríamos a WhatsApp
+                // window.open(whatsappUrl, '_blank');
+            });
+            
+            function generateRaffleCode() {
+                // Generar un código alfanumérico único
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let code = '';
+                for (let i = 0; i < 8; i++) {
+                    code += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return `RTV-${code}`;
+            }
+        });
+    </script>
+</body>
+</html>
